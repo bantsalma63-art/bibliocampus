@@ -16,6 +16,7 @@ export class Entete {
     { chemin: '/actualites', libelle: 'Actualités' },
     { chemin: '/inscription', libelle: 'Inscription' },
     { chemin: '/contact', libelle: 'Contact' },
+    { chemin: '/espace', libelle: 'Mon espace' },
   ];
 
   protected basculerMenu(): void {
