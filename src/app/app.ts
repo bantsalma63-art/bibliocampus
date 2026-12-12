@@ -1,12 +1,16 @@
-import { Component, signal } from '@angular/core';
+import { ChangeDetectionStrategy, Component } from '@angular/core';
 import { RouterOutlet } from '@angular/router';
+import { Entete } from './layout/entete/entete';
+import { PiedDePage } from './layout/pied-de-page/pied-de-page';
 
 @Component({
-  imports: [RouterOutlet],
   selector: 'app-root',
-  styleUrl: './app.css',
-  templateUrl: './app.html',
+  imports: [RouterOutlet, Entete, PiedDePage],
+  template: `
+    <app-entete />
+    <main class="min-h-[70vh]"><router-outlet /></main>
+    <app-pied-de-page />
+  `,
+  changeDetection: ChangeDetectionStrategy.OnPush,
 })
-export class App {
-  protected readonly title = signal('bibliocampus-web');
-}
+export class App {}

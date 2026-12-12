@@ -1,9 +1,10 @@
-import { Component } from '@angular/core';
+import { ChangeDetectionStrategy, Component } from '@angular/core';
 
 @Component({
-  imports: [],
   selector: 'app-pied-de-page',
-  styleUrl: './pied-de-page.css',
   templateUrl: './pied-de-page.html',
+  changeDetection: ChangeDetectionStrategy.OnPush,
 })
-export class PiedDePage {}
+export class PiedDePage {
+  protected readonly annee = new Date().getFullYear();
+}

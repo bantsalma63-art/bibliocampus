@@ -1,9 +1,24 @@
-import { Component } from '@angular/core';
+import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
+import { RouterLink, RouterLinkActive } from '@angular/router';
 
 @Component({
-  imports: [],
   selector: 'app-entete',
-  styleUrl: './entete.css',
+  imports: [RouterLink, RouterLinkActive],
   templateUrl: './entete.html',
+  changeDetection: ChangeDetectionStrategy.OnPush,
 })
-export class Entete {}
+export class Entete {
+  protected readonly menuOuvert = signal(false);
+
+  protected readonly liens = [
+    { chemin: '/', libelle: 'Accueil' },
+    { chemin: '/catalogue', libelle: 'Catalogue' },
+    { chemin: '/actualites', libelle: 'Actualités' },
+    { chemin: '/inscription', libelle: 'Inscription' },
+    { chemin: '/contact', libelle: 'Contact' },
+  ];
+
+  protected basculerMenu(): void {
+    this.menuOuvert.update((ouvert) => !ouvert);
+  }
+}
